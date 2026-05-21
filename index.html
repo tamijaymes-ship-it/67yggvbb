@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BUGBOUNTY PRO SCANNER v6.0</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="login-screen">
+        <div class="ascii-art">
+█████╗ ██████╗ ██╗██╗  ██╗████████╗██████╗ ██╗   ██╗
+██╔══██╗██╔══██╗██║╚██╗██╔╝╚══██╔══╝██╔══██╗╚██╗ ██╔╝
+███████║██║  ██║██║ ╚███╔╝    ██║   ██████╔╝ ╚████╔╝ 
+██╔══██║██║  ██║██║ ██╔██╗    ██║   ██╔═══╝   ╚██╔╝  
+██║  ██║██████╔╝██║██╔╝ ██╗   ██║   ██║        ██║   
+╚═╝  ╚═╝╚═════╝ ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝        ╚═╝
+        </div>
+        
+        <div style="color: var(--yellow); font-size: 12px; margin-bottom: 5px;">[LICENSE] SECURE ACCESS TERMINAL v6.0</div>
+        <div style="color: var(--cyan); font-size: 11px; margin-bottom: 20px;">
+            YT: BugBountyPro &nbsp; TT: BBScanner &nbsp; GH: bbpro-team
+        </div>
+        
+        <div class="login-box">
+            <div class="login-header" id="loginTitle">═══ USER LOGIN ═══</div>
+            <div class="login-body">
+                <div id="loginError" class="error-msg hidden"></div>
+                
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" id="loginUser" class="form-input" autocomplete="off" autofocus>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="loginPass" class="form-input">
+                </div>
+                
+                <button class="btn" onclick="doLogin()">LOGIN</button>
+                
+                <div style="margin-top: 15px; text-align: center;">
+                    <a href="#" onclick="toggleDevLogin()" style="color: var(--gray); font-size: 11px;" id="toggleLink">Developer Access →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN TERMINAL -->
+    <div id="mainTerminal" class="hidden">
+        <div class="header-box">
+            <div class="header-title">BUGBOUNTY PRO SCANNER v6.0</div>
+            <div class="header-sub">Terminal-Adaptive Dynamic Menu System</div>
+        </div>
+        
+        <div class="status-bar">
+            <span>User: <span class="status-user" id="statusUser">guest</span></span>
+            <span class="status-badge" id="statusRole">GUEST</span>
+            <span id="statusTime">2026-03-01 00:00:00</span>
+        </div>
+        
+        <!-- MASS TARGET FEATURES -->
+        <div class="menu-box green">
+            <div class="menu-title">Mass Target Features [File Input]</div>
+            <div class="menu-content">
+                <table class="menu-table">
+                    <tr>
+                        <td class="col2" onclick="runFeature('1', 'CMS Scanner (Mass)')"><span class="num">[1]</span> CMS Scanner</td>
+                        <td class="col2" onclick="runFeature('6', 'Environment Checker (Mass)')"><span class="num">[6]</span> Environment Checker</td>
+                    </tr>
+                    <tr>
+                        <td class="col2" onclick="runFeature('2', 'Domain To IP (Mass)')"><span class="num">[2]</span> Domain To IP</td>
+                        <td class="col2" onclick="runFeature('7', 'SFTP Config Checker (Mass)')"><span class="num">[7]</span> SFTP Config Checker</td>
+                    </tr>
+                    <tr>
+                        <td class="col2" onclick="runFeature('3', 'Reverse IP (Mass)')"><span class="num">[3]</span> Reverse IP (3 sources)</td>
+                        <td class="col2" onclick="runFeature('8', 'Web Vuln Scanner (Mass)')"><span class="num">[8]</span> Web Vulnerability Scanner</td>
+                    </tr>
+                    <tr>
+                        <td class="col2" onclick="runFeature('4', 'BLH (Mass)')"><span class="num">[4]</span> Broken Link Hijacking</td>
+                        <td class="col2" onclick="runFeature('9', 'CVE Lookup (Mass)')"><span class="num">[9]</span> CVE Lookup</td>
+                    </tr>
+                    <tr>
+                        <td class="col2" onclick="runFeature('5', 'Shell Finder (Mass)')"><span class="num">[5]</span> Shell Finder</td>
+                        <td class="col2" onclick="runFeature('10', 'Admin Finder (Mass)')"><span class="num">[10]</span> Admin Login Finder</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- SINGLE TARGET FEATURES -->
+        <div class="menu-box cyan">
+            <div class="menu-title">Single Target Features [URL Input]</div>
+            <div class="menu-content">
+                <table class="menu-table">
+                    <tr>
+                        <td class="col2" onclick="runFeature('11', 'CMS Scanner')"><span class="num">[11]</span> CMS Scanner</td>
+                        <td class="col2" onclick="runFeature('16', 'Environment Checker')"><span class="num">[16]</span> Environment Checker</td>
+                    </tr>
+                    <tr>
+                        <td class="col2" onclick="runFeature('12', 'Domain To IP')"><span class="num">[12]</span> Domain To IP</td>
+                        <td class="col2" onclick="runFeature('17', 'SFTP Config Checker')"><span class="num">[17]</span> SFTP Config Checker</td>
+                    </tr>
+                    <tr>
+                        <td class="col2" onclick="runFeature('13', 'Reverse IP')"><span class="num">[13]</span> Reverse IP</td>
+                        <td class="col2" onclick="runFeature('18', 'Web Vuln Scanner')"><span class="num">[18]</span> Web Vulnerability Scanner</td>
+                    </tr>
+                    <tr>
+                        <td class="col2" onclick="runFeature('14', 'BLH')"><span class="num">[14]</span> Broken Link Hijacking</td>
+                        <td class="col2" onclick="runFeature('19', 'CVE Lookup')"><span class="num">[19]</span> CVE Lookup</td>
+                    </tr>
+                    <tr>
+                        <td class="col2" onclick="runFeature('15', 'Shell Finder')"><span class="num">[15]</span> Shell Finder</td>
+                        <td class="col2" onclick="runFeature('20', 'Admin Finder')"><span class="num">[20]</span> Admin Login Finder</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- UTILITY FEATURES -->
+        <div class="menu-box magenta">
+            <div class="menu-title">Utility & Reconnaissance</div>
+            <div class="menu-content">
+                <table class="menu-table">
+                    <tr>
+                        <td class="col3" onclick="runFeature('21', 'SSL/TLS Scanner')"><span class="num">[21]</span> SSL/TLS Scanner</td>
+                        <td class="col3" onclick="runFeature('27', 'Google Dork')"><span class="num">[27]</span> Google Dork Gen</td>
+                        <td class="col3" onclick="runFeature('24', 'Tech Detector')"><span class="num">[24]</span> Tech Detector</td>
+                    </tr>
+                    <tr>
+                        <td class="col3" onclick="runFeature('26', 'GitHub Dork')"><span class="num">[26]</span> GitHub Dork Gen</td>
+                        <td class="col3" onclick="runFeature('32', 'Mirror Grabber')"><span class="num">[32]</span> Mirror Grabber</td>
+                        <td class="col3" onclick="runFeature('25', 'Headers Check')"><span class="num">[25]</span> Headers Check</td>
+                    </tr>
+                    <tr>
+                        <td class="col3" onclick="runFeature('31', 'Hypestat')"><span class="num">[31]</span> Hypestat Grabber</td>
+                        <td class="col3" onclick="runFeature('23', 'Port Scanner')"><span class="num">[23]</span> Port Scanner</td>
+                        <td class="col3" onclick="runFeature('29', 'Wayback')"><span class="num">[29]</span> Wayback Extractor</td>
+                    </tr>
+                    <tr>
+                        <td class="col3" onclick="runFeature('22', 'DNS Enum')"><span class="num">[22]</span> DNS Enumeration</td>
+                        <td class="col3" onclick="runFeature('28', 'Sec Headers')"><span class="num">[28]</span> Security Headers</td>
+                        <td class="col3" onclick="runFeature('30', 'Param Fuzzer')"><span class="num">[30]</span> Parameter Fuzzer</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- OWNER CONTROLS -->
+        <div id="ownerControls" class="menu-box red hidden">
+            <div class="menu-title">Developer Controls</div>
+            <div class="menu-content">
+                <table class="menu-table">
+                    <tr>
+                        <td class="col2" onclick="showOwnerPanel()"><span class="num">[D1]</span> User Management</td>
+                        <td class="col2" onclick="showOwnerPanel()"><span class="num">[D3]</span> System Configuration</td>
+                    </tr>
+                    <tr>
+                        <td class="col2" onclick="showOwnerPanel()"><span class="num">[D2]</span> View Access Logs</td>
+                        <td class="col2" onclick="showOwnerPanel()"><span class="num">[D4]</span> Generate License Key</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div id="ownerHint" class="hidden" style="margin: 5px; color: var(--gray); font-size: 11px;">
+            Type 'OWNER' or 'ADMIN' for management panel
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <span><span class="num">[99]</span> <a href="#" onclick="showHistory()" style="color: var(--green); text-decoration: none;">View History</a></span>
+            <span><span class="num" style="color: var(--red);">[0]</span> <a href="#" onclick="logout()" style="color: var(--red); text-decoration: none;">Exit</a></span>
+        </div>
+        
+        <!-- COMMAND INPUT -->
+        <div class="cmd-line">
+            <span class="cmd-prompt">[?] Select:</span>
+            <input type="text" class="cmd-input" id="cmdInput" autocomplete="off" spellcheck="false">
+        </div>
+        
+        <!-- TERMINAL OUTPUT -->
+        <div id="terminalOutput" class="terminal-output hidden"></div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="modalTitle">Feature</span>
+                <span class="modal-close" onclick="closeModal()">×</span>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- OWNER PANEL -->
+    <div id="ownerPanel" class="owner-panel hidden">
+        <div class="owner-title">OWNER MANAGEMENT PANEL</div>
+        <div class="btn-group">
+            <button class="btn btn-small btn-green" onclick="addUserForm()">Add User</button>
+            <button class="btn btn-small btn-red" onclick="removeUserForm()">Remove User</button>
+            <button class="btn btn-small" onclick="listUsers()">List Users</button>
+            <button class="btn btn-small" onclick="viewLogs()">View Logs</button>
+            <button class="btn btn-small btn-green" onclick="genKey()">Gen Key</button>
+            <button class="btn btn-small" onclick="hideOwnerPanel()">Close</button>
+        </div>
+        <div id="panelContent"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
